@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/fraunces/soft-italic.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Cakes by Sadee — design tokens
+ * Buttercream (light surfaces) and ganache (dark surfaces) alternate like
+ * layers of a cake. Blush is a soft field colour, gilt is used only for fine
+ * details, the way gold leaf is used on a cake.
+ */
+@theme {
+  --color-butter: #fcf8f3;
+  --color-cream: #f8f1e9;
+  --color-cream-2: #f1e5d8;
+  --color-blush: #ecd2cb;
+  --color-blush-2: #e3bfb6;
+  --color-rose: #a2524d;
+  --color-cocoa: #5b3b2f;
+  --color-cocoa-2: #7a5a4c;
+  --color-ganache: #2a1611;
+  --color-ganache-2: #3a2219;
+  --color-gilt: #b48a4e;
+  --color-gilt-2: #d8b98a;
+  --color-on-dark: #f3e6db;
+  --color-on-dark-muted: #ccb3a5;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ganache);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 76px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-blush-2);
+    color: var(--color-ganache);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gilt-2);
+  }
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+/* ── Type ─────────────────────────────────────────────────────────── */
+@utility font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-optical-sizing: auto;
+}
+@utility display-xl {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 330;
+  font-size: clamp(3.1rem, 8.6vw, 8.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 350;
+  font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+@utility lede {
+  font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 560;
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  transition:
+    background-color 0.25s var(--ease-out-soft),
+    color 0.25s var(--ease-out-soft),
+    transform 0.25s var(--ease-out-soft),
+    box-shadow 0.25s var(--ease-out-soft);
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+@utility btn-primary {
+  background: var(--color-ganache);
+  color: var(--color-cream);
+  &:hover {
+    background: var(--color-cocoa);
+  }
+}
+@utility btn-light {
+  background: var(--color-cream);
+  color: var(--color-ganache);
+  &:hover {
+    background: var(--color-blush);
+  }
+}
+@utility btn-outline {
+  background: transparent;
+  color: currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  &:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+@utility link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.2s;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ── Forms ────────────────────────────────────────────────────────── */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.6rem;
+  background: var(--color-butter);
+  border: 1px solid color-mix(in srgb, var(--color-cocoa) 28%, transparent);
+  color: var(--color-ganache);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  &::placeholder {
+    color: color-mix(in srgb, var(--color-cocoa) 65%, transparent);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-cocoa);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blush-2) 70%, transparent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-rose);
+  }
+}
+@utility field-dark {
+  background: color-mix(in srgb, var(--color-ganache-2) 80%, black);
+  border-color: color-mix(in srgb, var(--color-on-dark) 22%, transparent);
+  color: var(--color-on-dark);
+  &::placeholder {
+    color: color-mix(in srgb, var(--color-on-dark) 50%, transparent);
+  }
+  &:focus {
+    border-color: var(--color-gilt-2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gilt) 35%, transparent);
+  }
+  &[aria-invalid="true"] {
+    border-color: #e59a92;
+  }
+}
+
+/* Choice chips (radio buttons styled as options) */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+  &:hover {
+    border-color: color-mix(in srgb, currentColor 60%, transparent);
+  }
+  &:has(input:checked) {
+    background: var(--color-ganache);
+    border-color: var(--color-ganache);
+    color: var(--color-cream);
+  }
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 2px;
+  }
+}
+@utility chip-dark {
+  &:has(input:checked) {
+    background: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-ganache);
+  }
+  &:has(input:focus-visible) {
+    outline-color: var(--color-gilt-2);
+  }
+}
+
+/* ── Shapes & textures ───────────────────────────────────────────── */
+
+/* Arched window, like a cake dome. Used for feature photography. */
+@utility arch {
+  border-radius: 999px 999px 0.75rem 0.75rem / 50vw 50vw 0.75rem 0.75rem;
+  overflow: hidden;
+}
+
+/* Piped-bead edge: a row of icing beads along the top of a section */
+@utility beads {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -13px;
+    height: 14px;
+    background: radial-gradient(circle at 50% 100%, var(--bead, currentColor) 12.5px, transparent 13px) 0 0 / 26px 14px
+      repeat-x;
+    pointer-events: none;
+  }
+}
+
+/* Very fine grain on dark surfaces, so they read like cocoa, not plastic */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.09;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Rotating text badge in the hero */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+/*
+ * Before GSAP runs, elements marked for an entrance stay hidden so they don't
+ * flash. If scripts fail, the `.js` class never appears (or the timeout in
+ * layout.tsx adds `.anim-off`) and everything stays visible.
+ */
+.js:not(.anim-off) [data-reveal="hero"] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal="hero"] {
+    visibility: visible;
+  }
+}
+
+/* SplitText line masks clip descenders (the "y" in "every") without a little room */
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
